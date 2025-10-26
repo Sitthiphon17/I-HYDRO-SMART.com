@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I HYDRO SMART - About</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .hamburger-btn{display:flex;flex-direction:column;justify-content:space-around;width:32px;height:26px;background:transparent;border:none;cursor:pointer;padding:0;z-index:1001;transition:all .3s ease}.hamburger-btn:hover{transform:scale(1.1)}.hamburger-btn span{width:100%;height:3px;background:linear-gradient(135deg,#4CAF50 0%,#45a049 100%);border-radius:10px;transition:all .3s ease}.hamburger-btn.active span:nth-child(1){transform:translateY(11.5px) rotate(45deg)}.hamburger-btn.active span:nth-child(2){opacity:0}.hamburger-btn.active span:nth-child(3){transform:translateY(-11.5px) rotate(-45deg)}.sidebar-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:all .3s ease;z-index:998;backdrop-filter:blur(3px)}.sidebar-overlay.active{opacity:1;visibility:visible}.sidebar{position:fixed;top:0;left:-320px;width:300px;height:100vh;background:linear-gradient(180deg,#ffffff 0%,#f8fdf9 100%);box-shadow:4px 0 30px rgba(76,175,80,.2);transition:left .4s cubic-bezier(0.68,-0.55,0.265,1.55);z-index:999;overflow-y:auto;display:flex;flex-direction:column}.sidebar.active{left:0}.sidebar-header{padding:30px 25px 25px 25px;border-bottom:2px solid rgba(76,175,80,.1);background:linear-gradient(135deg,#ffffff 0%,#f0f8f0 100%);position:relative}.close-btn{position:absolute;top:20px;right:20px;width:32px;height:32px;background:transparent;border:none;cursor:pointer;font-size:1.8em;color:#4CAF50;display:flex;align-items:center;justify-content:center;transition:all .3s ease;border-radius:6px}.close-btn:hover{background:rgba(76,175,80,.1);transform:rotate(90deg)}.sidebar-brand{font-size:1.5em;font-weight:700;background:linear-gradient(135deg,#4CAF50 0%,#2d5016 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;letter-spacing:.5px}.sidebar-tagline{font-size:.85em;color:#666;font-weight:400}.sidebar-nav{list-style:none;padding:20px 0;margin:0;flex:1}.sidebar-nav li{margin:0}.sidebar-nav a{display:flex;align-items:center;gap:15px;padding:16px 25px;text-decoration:none;color:#555;font-weight:500;font-size:1.05em;transition:all .3s ease;border-left:4px solid transparent}.sidebar-nav a:hover{background:linear-gradient(90deg,rgba(76,175,80,.1) 0%,transparent 100%);color:#4CAF50;border-left-color:#4CAF50;padding-left:30px}.sidebar-nav a.active{background:linear-gradient(90deg,rgba(76,175,80,.15) 0%,transparent 100%);color:#4CAF50;border-left-color:#4CAF50;font-weight:600}.sidebar-nav .nav-icon{font-size:1.4em;width:30px;text-align:center}.sidebar-footer{padding:20px 25px;background:linear-gradient(180deg,transparent 0%,rgba(76,175,80,.05) 100%);border-top:1px solid rgba(76,175,80,.1);text-align:center;font-size:.75em;color:#999;margin-top:auto}.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-track{background:transparent}.sidebar::-webkit-scrollbar-thumb{background:rgba(76,175,80,.3);border-radius:3px}.nav-menu{display:none!important}@media (max-width:768px){.sidebar{width:280px;left:-300px}}@media (max-width:480px){.sidebar{width:260px;left:-280px}}
+  </style>
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <button class="close-btn" id="closeBtn">✕</button>
+      <div class="sidebar-brand">I HYDRO SMART</div>
+      <div class="sidebar-tagline">Smart Hydroponic System</div>
+    </div>
+    <nav>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-icon">📊</span><span>Dashboard</span></a></li>
+        <li><a href="control.html"><span class="nav-icon">🎛️</span><span>Control</span></a></li>
+        <li><a href="history.html"><span class="nav-icon">📜</span><span>History</span></a></li>
+        <li><a href="alerts.html"><span class="nav-icon">🔔</span><span>Alerts</span></a></li>
+        <li><a href="settings.html"><span class="nav-icon">⚙️</span><span>Settings</span></a></li>
+        <li><a href="about.html" class="active"><span class="nav-icon">ℹ️</span><span>About</span></a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <p>© 2025 I HYDRO SMART</p>
+      <p>Version 1.0.0</p>
+    </div>
+  </aside>
+
+  <nav class="navbar">
+    <div class="nav-brand">I HYDRO SMART</div>
+    <button class="hamburger-btn" id="hamburgerBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="about-hero">
+      <h1>I HYDRO SMART</h1>
+      <p class="tagline">ระบบจัดการสวนไฮโดรโปนิกส์อัจฉริยะ</p>
+      <p class="subtitle">Intelligent Hydroponic Monitoring & Control System</p>
+    </div>
+
+    <!-- Project Info -->
+    <div class="about-section">
+      <h2>📋 เกี่ยวกับโครงการ</h2>
+      <div class="about-content">
+        <p>
+          <strong>I HYDRO SMART</strong> เป็นระบบจัดการและควบคุมสวนไฮโดรโปนิกส์แบบอัจฉริยะ 
+          ที่พัฒนาขึ้นเพื่อช่วยให้การปลูกพืชไฮโดรโปนิกส์เป็นเรื่องง่ายและมีประสิทธิภาพมากขึ้น
+        </p>
+        <p>
+          ระบบสามารถตรวจวัดค่าต่างๆ เช่น อุณหภูมิ ความชื้น ความเข้มแสง ค่า pH EC และระดับน้ำ 
+          แบบเรียลไทม์ พร้อมแจ้งเตือนเมื่อค่าผิดปกติ และสามารถควบคุมอุปกรณ์ต่างๆ ได้อัตโนมัติ
+        </p>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="about-section">
+      <h2>✨ ฟีเจอร์หลัก</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Dashboard แบบเรียลไทม์</h3>
+          <p>แสดงค่าจากเซนเซอร์ทั้งหมดในหน้าเดียว อัพเดททุก 5 วินาที</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎛️</div>
+          <h3>ควบคุมอุปกรณ์</h3>
+          <p>สั่งเปิด-ปิดปั๊มน้ำ ไฟ LED พัดลม และอุปกรณ์อื่นๆ ได้ทันที</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📜</div>
+          <h3>บันทึกข้อมูล</h3>
+          <p>เก็บประวัติการทำงานทั้งหมด พร้อม Export เป็น CSV</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>ระบบแจ้งเตือน</h3>
+          <p>แจ้งเตือนทันทีเมื่อค่าผิดปกติ พร้อมประวัติการแจ้งเตือน</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>กราฟวิเคราะห์</h3>
+          <p>แสดงกราฟย้อนหลังเพื่อวิเคราะห์แนวโน้มข้อมูล</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚙️</div>
+          <h3>ตั้งค่าได้</h3>
+          <p>ปรับแต่งเกณฑ์ค่าและระบบอัตโนมัติตามต้องการ</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="about-section">
+      <h2>🔧 เทคโนโลยีที่ใช้</h2>
+      <div class="tech-grid">
+        <div class="tech-item">
+          <h4>💻 Hardware</h4>
+          <ul>
+            <li>Arduino UNO R4 WiFi</li>
+            <li>DHT22 (อุณหภูมิ & ความชื้น)</li>
+            <li>LDR (ความเข้มแสง)</li>
+            <li>pH Sensor</li>
+            <li>EC/TDS Sensor</li>
+            <li>Ultrasonic Sensor (ระดับน้ำ)</li>
+            <li>Relay Module (ควบคุมอุปกรณ์)</li>
+          </ul>
+        </div>
+
+        <div class="tech-item">
+          <h4>⚡ Software</h4>
+          <ul>
+            <li>Node.js + Express.js</li>
+            <li>SQLite Database</li>
+            <li>HTML5 + CSS3 + JavaScript</li>
+            <li>Chart.js (กราฟ)</li>
+            <li>Arduino C++ (Firmware)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div class="about-section">
+      <h2>👥 ทีมพัฒนา</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👨‍💻</div>
+          <h3>นาย A</h3>
+          <p class="team-role">Hardware & Firmware</p>
+          <p>รับผิดชอบด้าน Arduino และเซนเซอร์</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">👨‍💻</div>
+          <h3>นาย B</h3>
+          <p class="team-role">Backend Developer</p>
+          <p>พัฒนา API และฐานข้อมูล</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">👨‍💻</div>
+          <h3>นาย C</h3>
+          <p class="team-role">Frontend Developer</p>
+          <p>ออกแบบ UI/UX และพัฒนาเว็บไซต์</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="about-section">
+      <h2>📞 ติดต่อเรา</h2>
+      <div class="contact-info">
+        <p>📧 Email: ihydrosmart@example.com</p>
+        <p>🌐 Website: www.ihydrosmart.com</p>
+        <p>💬 LINE: @ihydrosmart</p>
+        <p>📱 Facebook: fb.com/ihydrosmart</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="about-footer">
+      <p>© 2025 I HYDRO SMART. All rights reserved.</p>
+      <p>Version 1.0.0 | Made with ❤️ in Thailand</p>
+    </div>
+  </div>
+
+  <script>
+    function updateTime() {
+      const now = new Date();
+      const timeElement = document.getElementById('current-time');
+      if (timeElement) {
+        timeElement.textContent = now.toLocaleTimeString('th-TH');
+      }
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+  </script>
+  <script>
+    (function(){const e=document.getElementById('hamburgerBtn'),t=document.getElementById('sidebar'),n=document.getElementById('sidebarOverlay'),o=document.getElementById('closeBtn');function i(){const n=t.classList.toggle('active');e.classList.toggle('active'),document.getElementById('sidebarOverlay').classList.toggle('active'),document.body.style.overflow=n?'hidden':''}function c(){t.classList.remove('active'),e.classList.remove('active'),n.classList.remove('active'),document.body.style.overflow=''}e&&e.addEventListener('click',i),o&&o.addEventListener('click',c),n&&n.addEventListener('click',c),document.querySelectorAll('.sidebar-nav a').forEach(e=>{e.addEventListener('click',()=>setTimeout(c,200))}),document.addEventListener('keydown',e=>{'Escape'===e.key&&t.classList.contains('active')&&c()}),t&&t.addEventListener('click',e=>e.stopPropagation())})();
+  </script>
+</body>
+</html>

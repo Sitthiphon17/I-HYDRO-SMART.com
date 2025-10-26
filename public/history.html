@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I HYDRO SMART - History</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .hamburger-btn{display:flex;flex-direction:column;justify-content:space-around;width:32px;height:26px;background:transparent;border:none;cursor:pointer;padding:0;z-index:1001;transition:all .3s ease}.hamburger-btn:hover{transform:scale(1.1)}.hamburger-btn span{width:100%;height:3px;background:linear-gradient(135deg,#4CAF50 0%,#45a049 100%);border-radius:10px;transition:all .3s ease}.hamburger-btn.active span:nth-child(1){transform:translateY(11.5px) rotate(45deg)}.hamburger-btn.active span:nth-child(2){opacity:0}.hamburger-btn.active span:nth-child(3){transform:translateY(-11.5px) rotate(-45deg)}.sidebar-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:all .3s ease;z-index:998;backdrop-filter:blur(3px)}.sidebar-overlay.active{opacity:1;visibility:visible}.sidebar{position:fixed;top:0;left:-320px;width:300px;height:100vh;background:linear-gradient(180deg,#ffffff 0%,#f8fdf9 100%);box-shadow:4px 0 30px rgba(76,175,80,.2);transition:left .4s cubic-bezier(0.68,-0.55,0.265,1.55);z-index:999;overflow-y:auto;display:flex;flex-direction:column}.sidebar.active{left:0}.sidebar-header{padding:30px 25px 25px 25px;border-bottom:2px solid rgba(76,175,80,.1);background:linear-gradient(135deg,#ffffff 0%,#f0f8f0 100%);position:relative}.close-btn{position:absolute;top:20px;right:20px;width:32px;height:32px;background:transparent;border:none;cursor:pointer;font-size:1.8em;color:#4CAF50;display:flex;align-items:center;justify-content:center;transition:all .3s ease;border-radius:6px}.close-btn:hover{background:rgba(76,175,80,.1);transform:rotate(90deg)}.sidebar-brand{font-size:1.5em;font-weight:700;background:linear-gradient(135deg,#4CAF50 0%,#2d5016 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;letter-spacing:.5px}.sidebar-tagline{font-size:.85em;color:#666;font-weight:400}.sidebar-nav{list-style:none;padding:20px 0;margin:0;flex:1}.sidebar-nav li{margin:0}.sidebar-nav a{display:flex;align-items:center;gap:15px;padding:16px 25px;text-decoration:none;color:#555;font-weight:500;font-size:1.05em;transition:all .3s ease;border-left:4px solid transparent}.sidebar-nav a:hover{background:linear-gradient(90deg,rgba(76,175,80,.1) 0%,transparent 100%);color:#4CAF50;border-left-color:#4CAF50;padding-left:30px}.sidebar-nav a.active{background:linear-gradient(90deg,rgba(76,175,80,.15) 0%,transparent 100%);color:#4CAF50;border-left-color:#4CAF50;font-weight:600}.sidebar-nav .nav-icon{font-size:1.4em;width:30px;text-align:center}.sidebar-footer{padding:20px 25px;background:linear-gradient(180deg,transparent 0%,rgba(76,175,80,.05) 100%);border-top:1px solid rgba(76,175,80,.1);text-align:center;font-size:.75em;color:#999;margin-top:auto}.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-track{background:transparent}.sidebar::-webkit-scrollbar-thumb{background:rgba(76,175,80,.3);border-radius:3px}.nav-menu{display:none!important}@media (max-width:768px){.sidebar{width:280px;left:-300px}}@media (max-width:480px){.sidebar{width:260px;left:-280px}}
+  </style>
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <button class="close-btn" id="closeBtn">✕</button>
+      <div class="sidebar-brand">I HYDRO SMART</div>
+      <div class="sidebar-tagline">Smart Hydroponic System</div>
+    </div>
+    <nav>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="nav-icon">📊</span><span>Dashboard</span></a></li>
+        <li><a href="control.html"><span class="nav-icon">🎛️</span><span>Control</span></a></li>
+        <li><a href="history.html" class="active"><span class="nav-icon">📜</span><span>History</span></a></li>
+        <li><a href="alerts.html"><span class="nav-icon">🔔</span><span>Alerts</span></a></li>
+        <li><a href="settings.html"><span class="nav-icon">⚙️</span><span>Settings</span></a></li>
+        <li><a href="about.html"><span class="nav-icon">ℹ️</span><span>About</span></a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <p>© 2025 I HYDRO SMART</p>
+      <p>Version 1</p>
+    </div>
+  </aside>
+
+  <nav class="navbar">
+    <div class="nav-brand">I HYDRO SMART</div>
+    <button class="hamburger-btn" id="hamburgerBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>ประวัติข้อมูล</h1>
+      <div class="status">
+        <span id="wifi-status">🔴 ไม่ได้เชื่อมต่อ</span>
+        <span id="current-time">--:--:--</span>
+      </div>
+    </header>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <h2>ตัวกรอง</h2>
+      <div class="filter-controls">
+        <button class="filter-btn active" onclick="filterData('today')">วันนี้</button>
+        <button class="filter-btn" onclick="filterData('week')">สัปดาห์นี้</button>
+        <button class="filter-btn" onclick="filterData('month')">เดือนนี้</button>
+        <button class="filter-btn" onclick="filterData('all')">ทั้งหมด</button>
+        <button class="export-btn" onclick="exportToCSV()">📥 Export CSV</button>
+      </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-content">
+          <div class="stat-label">จำนวนข้อมูล</div>
+          <div class="stat-value" id="total-records">--</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🌡️</div>
+        <div class="stat-content">
+          <div class="stat-label">อุณหภูมิเฉลี่ย</div>
+          <div class="stat-value" id="avg-temp">--</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">💧</div>
+        <div class="stat-content">
+          <div class="stat-label">ความชื้นเฉลี่ย</div>
+          <div class="stat-value" id="avg-humidity">--</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🧪</div>
+        <div class="stat-content">
+          <div class="stat-label">pH เฉลี่ย</div>
+          <div class="stat-value" id="avg-ph">--</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+      <h2>ตารางข้อมูล</h2>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>เวลา</th>
+              <th>🌡️ อุณหภูมิ (°C)</th>
+              <th>💧 ความชื้น (%)</th>
+              <th>☀️ แสง (Lux)</th>
+              <th>🌿 EC (mS/cm)</th>
+              <th>💎 TDS (ppm)</th>
+              <th>🧪 pH</th>
+              <th>🚰 น้ำ (cm)</th>
+            </tr>
+          </thead>
+          <tbody id="data-table-body">
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 40px;">
+                กำลังโหลดข้อมูล...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="history.js"></script>
+  <script>
+    (function(){const e=document.getElementById('hamburgerBtn'),t=document.getElementById('sidebar'),n=document.getElementById('sidebarOverlay'),o=document.getElementById('closeBtn');function i(){const n=t.classList.toggle('active');e.classList.toggle('active'),document.getElementById('sidebarOverlay').classList.toggle('active'),document.body.style.overflow=n?'hidden':''}function c(){t.classList.remove('active'),e.classList.remove('active'),n.classList.remove('active'),document.body.style.overflow=''}e&&e.addEventListener('click',i),o&&o.addEventListener('click',c),n&&n.addEventListener('click',c),document.querySelectorAll('.sidebar-nav a').forEach(e=>{e.addEventListener('click',()=>setTimeout(c,200))}),document.addEventListener('keydown',e=>{'Escape'===e.key&&t.classList.contains('active')&&c()}),t&&t.addEventListener('click',e=>e.stopPropagation())})();
+  </script>
+</body>
+</html>
